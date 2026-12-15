@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4b7f3e">
+  <title>The snake</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-container">
+    <h1>👑 The snake</h1>
+
+    <div class="game-layout">
+      <section class="game-panel" aria-label="Game">
+        <div class="score-board">
+          <p>Score: <span id="score">0</span></p>
+          <p>High Score: <span id="highScore">0</span></p>
+        </div>
+
+        <canvas id="gameCanvas" width="400" height="400" aria-label="The snake game board"></canvas>
+
+        <h2 id="message" aria-live="polite">Press Start to Play!</h2>
+
+        <button id="startBtn" type="button">Start Game</button>
+        <button id="restartBtn" type="button">Restart</button>
+        <button id="soundBtn" type="button" aria-pressed="true">Sound: On</button>
+
+        <div class="controls" aria-label="Snake movement controls">
+          <button class="control up" type="button" data-direction="up" aria-label="Move up">&#8593;</button>
+          <div class="middle-controls">
+            <button class="control" type="button" data-direction="left" aria-label="Move left">&#8592;</button>
+            <button class="control" type="button" data-direction="down" aria-label="Move down">&#8595;</button>
+            <button class="control" type="button" data-direction="right" aria-label="Move right">&#8594;</button>
+          </div>
+        </div>
+
+        <p class="instructions">Swipe on the board or tap the arrows to move!</p>
+      </section>
+
+      <section class="leaderboard" aria-labelledby="leaderboard-title">
+        <div class="leaderboard-header" id="leaderboardHandle">
+          <h2 id="leaderboard-title">👑 Leaderboard</h2>
+          <span>Drag to move · resize from corner</span>
+        </div>
+        <label for="playerName">Player name</label>
+        <input id="playerName" type="text" maxlength="12" placeholder="Enter a name" autocomplete="nickname">
+        <ol id="leaderboardList" aria-live="polite"></ol>
+        <p class="leaderboard-note">Top scores saved in this browser</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<script>
+  const originalDrawGame = drawGame;
+
+  drawGame = function () {
+    originalDrawGame();
+
+    const head = snake[0];
+    ctx.strokeStyle = "#101820";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(
+      head.x * gridSize + 10,
+      head.y * gridSize + 10,
+      3.5,
+      Math.PI * 0.15,
+      Math.PI * 0.85
+    );
+    ctx.stroke();
+  };
+</script>
+

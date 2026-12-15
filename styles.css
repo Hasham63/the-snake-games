@@ -1,0 +1,275 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	background: #4b7f3e;
+	color: rgba(0, 0, 0, 0);
+	font-family: Arial, sans-serif;
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: clamp(12px, 4vw, 24px);
+}
+
+.game-container {
+	text-align: center;
+	width: 100%;
+	max-width: 460px;
+}
+
+.game-layout {
+	display: block;
+}
+
+.game-panel {
+	width: 100%;
+}
+
+h1 {
+	color: #39e75f;
+	margin-bottom: clamp(12px, 3vw, 20px);
+	font-size: clamp(26px, 6vw, 32px);
+}
+
+.score-board {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 12px;
+	font-size: clamp(14px, 4vw, 18px);
+	font-weight: bold;
+}
+
+canvas {
+	display: block;
+	width: 100%;
+	max-width: 400px;
+	max-height: 70vh;
+	height: auto;
+	aspect-ratio: 1 / 1;
+	touch-action: none;
+	background: #83bd54;
+	border: 4px solid #000000;
+	border-radius: 10px;
+	margin: auto;
+}
+
+h2 {
+	font-size: 18px;
+	margin: 15px 0;
+	color: #ffe66d;
+}
+
+button {
+	border: none;
+	border-radius: 8px;
+	padding: 12px 22px;
+	margin: 5px;
+	min-height: 44px;
+	font-size: 16px;
+	font-weight: bold;
+	cursor: pointer;
+	background: #39e75f;
+	color: #101820;
+	touch-action: manipulation;
+}
+
+button:active {
+	transform: scale(0.94);
+}
+
+.controls {
+	margin-top: 18px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.middle-controls {
+	display: flex;
+	justify-content: center;
+}
+
+.control {
+	width: clamp(52px, 15vw, 65px);
+	height: clamp(48px, 13vw, 55px);
+	font-size: 24px;
+	padding: 5px;
+	margin: 4px;
+}
+
+.instructions {
+	color: #cccccc;
+	margin-top: 15px;
+	font-size: 14px;
+}
+
+.leaderboard {
+	margin: 18px auto 0;
+	padding: 16px;
+	width: 100%;
+	max-width: 400px;
+	text-align: left;
+	color: #f5f1df;
+	background: #173d2b;
+	border: 3px solid #ffd700;
+	border-radius: 10px;
+	box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.leaderboard-header {
+	margin-bottom: 12px;
+	text-align: center;
+}
+
+.leaderboard-header h2 {
+	margin: 0 0 6px;
+	color: #ffd700;
+}
+
+.leaderboard-header span {
+	color: #d3e8c9;
+	font-size: 11px;
+}
+
+.leaderboard h2 {
+	color: #ffd700;
+}
+
+.leaderboard label {
+	display: block;
+	margin-bottom: 5px;
+	font-size: 13px;
+	font-weight: bold;
+}
+
+.leaderboard input {
+	width: 100%;
+	min-height: 42px;
+	padding: 8px 10px;
+	border: 2px solid #ffd700;
+	border-radius: 6px;
+	font: inherit;
+	color: #101820;
+	background: #fffef7;
+}
+
+.leaderboard ol {
+	margin: 12px 0 0;
+	padding-left: 30px;
+}
+
+.leaderboard li {
+	padding: 7px 4px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.leaderboard li span {
+	margin-right: 12px;
+}
+
+.leaderboard li strong {
+	float: right;
+}
+
+.leaderboard-note {
+	margin-top: 10px;
+	color: #d3e8c9;
+	font-size: 12px;
+	text-align: center;
+}
+
+@media (min-width: 1000px) {
+	.leaderboard {
+		position: fixed;
+		top: 50%;
+		right: calc(50% + 240px);
+		transform: translateY(-50%);
+		width: 300px;
+		max-width: calc((100vw - 460px) / 2 - 16px);
+		max-height: 80vh;
+		margin: 0;
+		overflow: auto;
+		resize: both;
+		z-index: 5;
+	}
+
+	.leaderboard-header {
+		cursor: grab;
+		touch-action: none;
+		user-select: none;
+	}
+
+	.leaderboard-header:active {
+		cursor: grabbing;
+	}
+}
+
+@media (max-width: 450px) {
+	body {
+		align-items: flex-start;
+	}
+
+	.game-container {
+		margin: auto 0;
+	}
+
+	h1 {
+		font-size: clamp(24px, 7vw, 27px);
+	}
+
+	canvas {
+		max-height: 58vh;
+	}
+
+	button {
+		padding: 10px 15px;
+	}
+}
+
+@media (max-width: 350px) {
+	.score-board {
+		font-size: 13px;
+	}
+
+	.control {
+		width: 48px;
+		height: 46px;
+		margin: 3px;
+	}
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+	body {
+		align-items: flex-start;
+		padding: 8px;
+	}
+
+	.game-container {
+		margin: auto 0;
+	}
+
+	h1 {
+		margin-bottom: 8px;
+	}
+
+	canvas {
+		width: min(45vh, 300px);
+		max-height: 45vh;
+	}
+
+	h2,
+	.instructions {
+		margin-top: 8px;
+		margin-bottom: 8px;
+	}
+
+	.controls {
+		margin-top: auto;
+	}
+}
+	
